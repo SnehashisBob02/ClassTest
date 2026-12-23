@@ -1,0 +1,56 @@
+{
+  "info": {
+    "name": "Product CRUD REST API v1",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api/v1" }
+  ],
+  "item": [
+    {
+      "name": "Create Product",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Nike Air Max\",\n  \"description\": \"Comfortable running shoes\",\n  \"brand\": \"Nike\",\n  \"category\": \"Footwear\",\n  \"price\": 8999,\n  \"currency\": \"INR\",\n  \"variants\": [\n    { \"size\": \"M\", \"color\": \"Red\", \"stock\": 10, \"price\": 8999 }\n  ],\n  \"tags\": [\"running\", \"shoes\"],\n  \"status\": \"active\"\n}"
+        },
+        "url": "{{baseUrl}}/products"
+      }
+    },
+    {
+      "name": "Get All Products (Filter & Search)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/products?q=Nike&category=Footwear&minPrice=1000&maxPrice=15000&sort=-createdAt"
+      }
+    },
+    {
+      "name": "Get Product by ID",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/products/:id"
+      }
+    },
+    {
+      "name": "Update Product",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"price\": 7999,\n  \"status\": \"active\"\n}"
+        },
+        "url": "{{baseUrl}}/products/:id"
+      }
+    },
+    {
+      "name": "Soft Delete Product",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/products/:id"
+      }
+    }
+  ]
+}
